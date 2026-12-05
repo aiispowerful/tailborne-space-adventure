@@ -123,12 +123,42 @@ export function drawComet(ctx, comet, sun, scale = 1) {
   ctx.fill();
 
   if (comet.broken) {
-    for (const f of comet.fragments) {
-      ctx.fillStyle = '#a4b7d1';
+    const shards = [
+      { dx: -22, dy: -12, r: 11, rot: 0.2 },
+      { dx: 18, dy: -10, r: 9, rot: -0.4 },
+      { dx: -8, dy: 14, r: 10, rot: 0.8 },
+      { dx: 24, dy: 12, r: 8, rot: 1.1 },
+      { dx: 2, dy: -22, r: 6.5, rot: -0.7 },
+      { dx: -28, dy: 6, r: 5.5, rot: 0.5 },
+    ];
+    for (const f of shards) {
+      ctx.save();
+      ctx.translate(f.dx, f.dy);
+      ctx.rotate(f.rot);
+      ctx.fillStyle = '#b4c9e0';
       ctx.beginPath();
-      ctx.arc(f.dx, f.dy, f.r, 0, Math.PI * 2);
+      ctx.moveTo(-f.r, -f.r * 0.4);
+      ctx.lineTo(0, -f.r);
+      ctx.lineTo(f.r, -f.r * 0.2);
+      ctx.lineTo(f.r * 0.7, f.r * 0.8);
+      ctx.lineTo(-f.r * 0.8, f.r * 0.6);
+      ctx.closePath();
       ctx.fill();
+      ctx.strokeStyle = PALETTE.cyan;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
     }
+    // Broken greenhouse shard & warm sparks
+    ctx.fillStyle = PALETTE.green;
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath();
+    ctx.arc(8, -16, 6, Math.PI, 0);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = PALETTE.brass;
+    ctx.fillRect(-14, 2, 3, 3);
+    ctx.fillRect(10, 4, 3, 3);
     ctx.restore();
     return;
   }
@@ -136,33 +166,43 @@ export function drawComet(ctx, comet, sun, scale = 1) {
   // Irregular ice nucleus
   ctx.fillStyle = '#c4d6e8';
   ctx.beginPath();
-  ctx.moveTo(-26, -6);
-  ctx.lineTo(-14, -22);
-  ctx.lineTo(14, -20);
-  ctx.lineTo(27, -2);
-  ctx.lineTo(20, 18);
-  ctx.lineTo(-10, 22);
-  ctx.lineTo(-24, 10);
+  ctx.moveTo(-28, -6);
+  ctx.lineTo(-15, -24);
+  ctx.lineTo(15, -22);
+  ctx.lineTo(29, -2);
+  ctx.lineTo(22, 20);
+  ctx.lineTo(-11, 24);
+  ctx.lineTo(-26, 11);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = 'rgba(143, 243, 255, 0.5)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
 
-  // Greenhouse dome
+  // Greenhouse dome with ribs
   ctx.fillStyle = PALETTE.green;
   ctx.beginPath();
-  ctx.arc(-2, -16, 10, Math.PI, 0);
+  ctx.arc(-2, -18, 13, Math.PI, 0);
   ctx.fill();
-
-  // Warm window lights & craters
-  ctx.fillStyle = '#3d4c66';
+  ctx.strokeStyle = '#d4ffe8';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.arc(-8, 6, 4.5, 0, Math.PI * 2);
-  ctx.arc(10, 4, 3.5, 0, Math.PI * 2);
+  ctx.arc(-2, -18, 13, Math.PI, 0);
+  ctx.moveTo(-2, -31);
+  ctx.lineTo(-2, -18);
+  ctx.stroke();
+
+  // Craters & warm window lights
+  ctx.fillStyle = '#475978';
+  ctx.beginPath();
+  ctx.arc(-10, 8, 5, 0, Math.PI * 2);
+  ctx.arc(12, 6, 4, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#ffd56b';
-  ctx.fillRect(-10, -7, 4, 4);
-  ctx.fillRect(0, -6, 4, 4);
-  ctx.fillRect(10, -5, 4, 4);
+  ctx.fillStyle = '#ffe07d';
+  for (const wx of [-12, -3, 6, 15]) {
+    ctx.fillRect(wx, -8, 4.5, 5);
+  }
 
   ctx.restore();
 }
@@ -313,23 +353,23 @@ export function drawSkiff(ctx, skiff, scale = 1) {
 
   // Brass tether hook at stern
   ctx.strokeStyle = PALETTE.brass;
-  ctx.lineWidth = 2.4;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(-18, 0, 4, Math.PI * 0.5, Math.PI * 1.5);
+  ctx.arc(-20, 0, 5.2, Math.PI * 0.45, Math.PI * 1.55);
   ctx.stroke();
 
   // Two swept fins
-  ctx.fillStyle = '#d85b3f';
+  ctx.fillStyle = '#d45135';
   ctx.beginPath();
-  ctx.moveTo(-6, -6);
-  ctx.lineTo(-20, -16);
+  ctx.moveTo(-5, -7);
+  ctx.lineTo(-23, -19);
   ctx.lineTo(-14, -4);
   ctx.closePath();
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(-6, 6);
-  ctx.lineTo(-20, 16);
+  ctx.moveTo(-5, 7);
+  ctx.lineTo(-23, 19);
   ctx.lineTo(-14, 4);
   ctx.closePath();
   ctx.fill();
@@ -337,22 +377,22 @@ export function drawSkiff(ctx, skiff, scale = 1) {
   // Coral seed-pod hull
   ctx.fillStyle = PALETTE.coral;
   ctx.beginPath();
-  ctx.ellipse(0, 0, 18, 9.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 20, 10.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Cream belly
   ctx.fillStyle = PALETTE.cream;
   ctx.beginPath();
-  ctx.ellipse(1, 3.2, 13, 4.5, 0, 0, Math.PI);
+  ctx.ellipse(1, 4.2, 15, 5, 0, 0, Math.PI);
   ctx.fill();
 
-  // Dark canopy
-  ctx.fillStyle = '#0d1a2e';
+  // Dark canopy with specular rim
+  ctx.fillStyle = '#0c182c';
   ctx.beginPath();
-  ctx.ellipse(5, -2, 6.5, 3.8, -0.1, 0, Math.PI * 2);
+  ctx.ellipse(6, -2.5, 7.5, 4.2, -0.1, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = PALETTE.cyan;
-  ctx.lineWidth = 1.2;
+  ctx.lineWidth = 1.4;
   ctx.stroke();
 
   ctx.restore();

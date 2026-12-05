@@ -58,14 +58,24 @@ export function drawTerrain(ctx, surface, comet, system, upgrades) {
   ctx.closePath();
   ctx.fill();
 
-  // Glass-orchard crystal spires
+  // Glass-orchard crystal spires on the ridges
   for (const c of surface.crystals) {
-    const baseY = 485 + Math.sin(c.x * 0.011) * 18;
-    ctx.fillStyle = 'rgba(143, 243, 255, 0.28)';
+    const baseY = 486 + Math.sin(c.x * 0.011) * 18;
+    const h = c.h * 1.25;
+    const w = c.w * 1.2;
+    ctx.fillStyle = 'rgba(143, 243, 255, 0.34)';
     ctx.beginPath();
-    ctx.moveTo(c.x - c.w * 0.5, baseY);
-    ctx.lineTo(c.x, baseY - c.h);
-    ctx.lineTo(c.x + c.w * 0.5, baseY);
+    ctx.moveTo(c.x - w * 0.55, baseY);
+    ctx.lineTo(c.x, baseY - h);
+    ctx.lineTo(c.x + w * 0.55, baseY);
+    ctx.closePath();
+    ctx.fill();
+    // Bright crystal facet edge
+    ctx.fillStyle = 'rgba(125, 255, 176, 0.28)';
+    ctx.beginPath();
+    ctx.moveTo(c.x, baseY - h);
+    ctx.lineTo(c.x + w * 0.55, baseY);
+    ctx.lineTo(c.x, baseY);
     ctx.closePath();
     ctx.fill();
   }
@@ -175,7 +185,8 @@ export function drawSiteMarker(ctx, marker) {
 export function drawRover(ctx, rover) {
   const ry = rover.y || terrainHeightAt(rover.x);
   ctx.save();
-  ctx.translate(rover.x, ry - 18);
+  ctx.translate(rover.x, ry - 22);
+  ctx.scale(1.22, 1.22);
 
   // Ping arc
   if (rover.pingTimer > 0) {
@@ -232,6 +243,6 @@ export function drawRover(ctx, rover) {
   ctx.fillStyle = PALETTE.text;
   ctx.font = `bold 15px ${FONT_UI}`;
   ctx.textAlign = 'center';
-  ctx.fillText('BURROWMOTH', rover.x, ry - 58);
+  ctx.fillText('BURROWMOTH', rover.x, ry - 70);
   ctx.textAlign = 'left';
 }

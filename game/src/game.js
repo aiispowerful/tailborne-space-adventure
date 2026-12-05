@@ -483,11 +483,11 @@ export function drawGame(ctx, game) {
       ctx.fillText('212 SLEEPERS IN PODS', 340, 212);
     }
 
-    drawSkiff(ctx, game.skiff, 1.1);
+    drawSkiff(ctx, game.skiff, game.ending ? 1.2 : 1.42);
     if (!game.ending) {
       ctx.fillStyle = PALETTE.text;
       ctx.font = `bold 15px ${FONT_UI}`;
-      ctx.fillText('PIP', game.skiff.x - 10, game.skiff.y + 28);
+      ctx.fillText('PIP', game.skiff.x - 10, game.skiff.y + 36);
     }
 
     drawFlareCard(ctx, game.flare);
