@@ -1,0 +1,6 @@
+[
+  { "name": "1-orbit.jpg", "query": "?shot=orbit&seed=7" },
+  { "name": "2-scan.jpg", "query": "?shot=scan&seed=7" },
+  { "name": "3-landfall.jpg", "query": "?shot=land&seed=7" },
+  { "name": "4-home.jpg", "query": "?shot=home&seed=7" }
+]
