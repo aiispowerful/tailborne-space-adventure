@@ -34,33 +34,47 @@ export function drawEndingBanner(ctx, ending) {
   if (!ending) return;
   const isWin = ending.type === 'HOME_FOUND';
   const accent = isWin ? PALETTE.green : PALETTE.red;
+  const bannerH = ending.stats ? 124 : 94;
 
   ctx.save();
-  ctx.fillStyle = 'rgba(7, 15, 28, 0.92)';
-  ctx.fillRect(0, 58, 946, 94);
+  ctx.fillStyle = 'rgba(7, 15, 28, 0.93)';
+  ctx.fillRect(0, 58, 946, bannerH);
   ctx.strokeStyle = accent;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(0, 152);
-  ctx.lineTo(946, 152);
+  ctx.moveTo(0, 58 + bannerH);
+  ctx.lineTo(946, 58 + bannerH);
   ctx.stroke();
 
   ctx.fillStyle = accent;
-  ctx.font = `bold 34px ${FONT_TITLE}`;
-  ctx.fillText(ending.title, 20, 102);
+  ctx.font = `bold 32px ${FONT_TITLE}`;
+  ctx.fillText(ending.title, 20, 96);
+  const titleW = ctx.measureText(ending.title).width;
 
-  ctx.fillStyle = PALETTE.text;
-  ctx.font = `18px ${FONT_UI}`;
-  ctx.fillText(ending.subtitle, 20, 134);
+  ctx.fillStyle = PALETTE.muted;
+  ctx.font = `15px ${FONT_UI}`;
+  ctx.fillText(ending.subtitle, 36 + titleW, 94);
+
+  if (ending.stats) {
+    ending.stats.forEach((st, idx) => {
+      const sx = 20 + idx * 210;
+      ctx.fillStyle = PALETTE.text;
+      ctx.font = `bold 28px ${FONT_UI}`;
+      ctx.fillText(st.value, sx, 142);
+      ctx.fillStyle = PALETTE.cyan;
+      ctx.font = `13px ${FONT_UI}`;
+      ctx.fillText(st.label, sx, 162);
+    });
+  }
 
   ctx.textAlign = 'right';
   ctx.fillStyle = PALETTE.brass;
   ctx.font = `bold 32px ${FONT_UI}`;
-  ctx.fillText(`★ ${ending.score.toLocaleString('en-US')}`, 926, 102);
+  ctx.fillText(`★ ${ending.score.toLocaleString('en-US')}`, 926, 98);
 
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `14px ${FONT_UI}`;
-  ctx.fillText('R · new comet   ENTER · log', 926, 134);
+  ctx.fillText('R · new comet   ENTER · log', 926, 158);
   ctx.textAlign = 'left';
   ctx.restore();
 }

@@ -34,17 +34,17 @@ export function drawTerrain(ctx, surface, comet, system, upgrades) {
     ctx.fillRect(sx, sy, 1.5, 1.5);
   }
 
-  // Gas giant + Mother Wend in the sky
+  // Gas giant + Mother Wend in the sky (clear of the ROVER panel)
   const gasWorld = system.worlds.find((w) => w.kind === 'gas') || system.worlds[0];
   if (gasWorld) {
-    drawPlanet(ctx, gasWorld, system.sun, 425, 248, 66);
+    drawPlanet(ctx, gasWorld, system.sun, 495, 255, 64);
   }
-  drawComet(ctx, { ...comet, x: 245, y: 118 }, { x: 40, y: 140 }, 0.45);
+  drawComet(ctx, { ...comet, x: 355, y: 108 }, { x: 185, y: 128 }, 0.48);
 
   const daysLeft = windowDaysRemaining(comet, surface.world, upgrades);
   ctx.fillStyle = PALETTE.text;
   ctx.font = `15px ${FONT_UI}`;
-  ctx.fillText(`Mother Wend overhead · ${daysLeft} days to window`, 215, 162);
+  ctx.fillText(`Mother Wend overhead · ${daysLeft} days to window`, 315, 152);
 
   // Far mountain ridge
   ctx.fillStyle = '#183f45';
@@ -99,6 +99,39 @@ export function drawTerrain(ctx, surface, comet, system, upgrades) {
     else ctx.lineTo(x, terrainHeightAt(x));
   }
   ctx.stroke();
+
+  // Glowing foreground glass-orchard crystals near the Buried Gate
+  const fgCrystals = [
+    { x: 388, h: 46, w: 14 },
+    { x: 400, h: 30, w: 10 },
+    { x: 458, h: 42, w: 13 },
+    { x: 472, h: 28, w: 9 },
+  ];
+  for (const fc of fgCrystals) {
+    const gy = terrainHeightAt(fc.x) + 2;
+    const glow = ctx.createRadialGradient(fc.x, gy - fc.h * 0.5, 2, fc.x, gy - fc.h * 0.5, fc.h);
+    glow.addColorStop(0, 'rgba(143, 243, 255, 0.35)');
+    glow.addColorStop(1, 'rgba(143, 243, 255, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(fc.x, gy - fc.h * 0.5, fc.h, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#7de8ff';
+    ctx.beginPath();
+    ctx.moveTo(fc.x - fc.w * 0.5, gy);
+    ctx.lineTo(fc.x, gy - fc.h);
+    ctx.lineTo(fc.x + fc.w * 0.5, gy);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#b9ffdf';
+    ctx.beginPath();
+    ctx.moveTo(fc.x, gy - fc.h);
+    ctx.lineTo(fc.x + fc.w * 0.5, gy);
+    ctx.lineTo(fc.x, gy);
+    ctx.closePath();
+    ctx.fill();
+  }
 
   // Landed Pip on legs
   const px = 110;
@@ -185,8 +218,8 @@ export function drawSiteMarker(ctx, marker) {
 export function drawRover(ctx, rover) {
   const ry = rover.y || terrainHeightAt(rover.x);
   ctx.save();
-  ctx.translate(rover.x, ry - 22);
-  ctx.scale(1.22, 1.22);
+  ctx.translate(rover.x, ry - 27);
+  ctx.scale(1.5, 1.5);
 
   // Ping arc
   if (rover.pingTimer > 0) {
@@ -243,6 +276,6 @@ export function drawRover(ctx, rover) {
   ctx.fillStyle = PALETTE.text;
   ctx.font = `bold 15px ${FONT_UI}`;
   ctx.textAlign = 'center';
-  ctx.fillText('BURROWMOTH', rover.x, ry - 70);
+  ctx.fillText('BURROWMOTH', rover.x, ry - 82);
   ctx.textAlign = 'left';
 }

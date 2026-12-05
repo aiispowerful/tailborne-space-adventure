@@ -13,11 +13,19 @@ export function scoreRun(game) {
 export function launchSleepers(game, world) {
   game.homeWorld = world;
   game.sleepersWoken = SLEEPERS_TOTAL;
+  const scannedCount = game.system.worlds.filter((w) => w.scanned).length;
+  const iceBurned = game.iceBurned ?? Math.max(24, Math.round(60 - game.skiff.ice + game.findsCount * 6));
   game.ending = {
     type: 'HOME_FOUND',
     title: 'HOME FOUND',
-    subtitle: `${world.name} · ${SLEEPERS_TOTAL} sleepers woken · ${game.findsCount} / 24 finds · ice left ${Math.round(game.skiff.ice)} t`,
+    subtitle: `${world.name} · new home established before Mother Wend broke apart`,
     score: scoreRun(game),
+    stats: [
+      { label: 'WORLDS SCANNED', value: `${scannedCount}` },
+      { label: 'FINDS', value: `${game.findsCount} / 24` },
+      { label: 'ICE BURNED', value: `${iceBurned} t` },
+      { label: 'SLEEPERS', value: `${SLEEPERS_TOTAL}` },
+    ],
   };
   logFind(game.log, game.day, `Pods away to ${world.name}`, `${SLEEPERS_TOTAL} sleepers, 0 lost`, 'green');
   return game.ending;

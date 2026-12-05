@@ -86,6 +86,8 @@ export function stageShot(name, game) {
 
   if (name === 'land') {
     game.mode = 'landfall';
+    game.day = 218;
+    applyDiscovery(game, 'water', { world: oriel });
     game.day = 220;
     game.comet.mass = 68;
     game.comet.angle = 1.5;
@@ -93,13 +95,16 @@ export function stageShot(name, game) {
     game.skiff.ice = 27;
     game.activeWorld = oriel;
     const surface = createSurface(oriel, { name: 'Vale 2' });
-    surface.rover.x = 315;
+    surface.rover.x = 305;
     surface.rover.y = terrainHeightAt(surface.rover.x);
     surface.rover.battery = 64;
     surface.rover.cargo = 3;
     surface.rover.pingTimer = 0.4;
     game.surface = surface;
     game.findsCount = 12;
+    game.discoveryCard = null;
+    game.flashTimer = 0;
+    game.shakeTimer = 0;
     return;
   }
 
@@ -129,7 +134,13 @@ export function stageShot(name, game) {
     game.skiff.angle = 0.62;
     game.skiff.thrusting = true;
     applyDiscovery(game, 'warmth', { world: oriel });
+    for (const w of game.system.worlds) {
+      if (['Quillmoor', 'Saltgrave', 'Brackwater', 'Oriel Fen', 'Hesper Moth', 'Pale Loom'].includes(w.name)) {
+        w.scanned = true;
+      }
+    }
     game.findsCount = 18;
+    game.iceBurned = 142;
     launchSleepers(game, oriel);
     game.log[0] = {
       day: 301,
