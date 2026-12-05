@@ -226,6 +226,19 @@ function overlaps(a, b) {
   return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
 }
 
+function placeLabelRect(placedLabels, slots, w, h) {
+  for (const s of slots) {
+    const rect = { x: s.x, y: s.y, w, h };
+    if (!placedLabels.some((p) => overlaps(p, rect))) {
+      placedLabels.push(rect);
+      return rect;
+    }
+  }
+  const fallback = { x: slots[0].x, y: slots[0].y, w, h };
+  placedLabels.push(fallback);
+  return fallback;
+}
+
 export function drawGame(ctx, game) {
   ctx.save();
   if (game.shakeTimer > 0) {
@@ -279,7 +292,15 @@ export function drawGame(ctx, game) {
       ctx.restore();
     }
 
-    // Site pins
+    // Site pins (with collision-checked label slots)
+    const pinPlaced = [
+      { x: 18, y: 598, w: 486, h: 76 },
+      { x: 600, y: 525, w: 120, h: 110 },
+    ];
+    for (const s of w.sites) {
+      if (!s.discovered) continue;
+      pinPlaced.push({ x: cx + s.dx * pr - 8, y: cy + s.dy * pr - 8, w: 16, h: 16 });
+    }
     for (const s of w.sites) {
       if (!s.discovered) continue;
       const sx = cx + s.dx * pr;
@@ -288,12 +309,28 @@ export function drawGame(ctx, game) {
       ctx.beginPath();
       ctx.arc(sx, sy, 6, 0, Math.PI * 2);
       ctx.fill();
+
+      const title = s.name.toUpperCase();
+      ctx.font = `bold 15px ${FONT_UI}`;
+      const w1 = ctx.measureText(title).width;
+      ctx.font = `13px ${FONT_UI}`;
+      const w2 = ctx.measureText(s.tag).width;
+      const labelW = Math.ceil(Math.max(w1, w2)) + 8;
+      const labelH = 36;
+      const rect = placeLabelRect(pinPlaced, [
+        { x: sx + 12, y: sy - 16 },
+        { x: sx - labelW - 12, y: sy - 16 },
+        { x: sx - labelW / 2, y: sy - 46 },
+        { x: sx - labelW / 2, y: sy + 14 },
+        { x: sx + 12, y: sy + 12 },
+      ], labelW, labelH);
+
       ctx.fillStyle = PALETTE.text;
       ctx.font = `bold 15px ${FONT_UI}`;
-      ctx.fillText(s.name.toUpperCase(), sx + 12, sy - 2);
+      ctx.fillText(title, rect.x, rect.y + 14);
       ctx.fillStyle = s.mark === 'warmth' ? PALETTE.brass : PALETTE.green;
       ctx.font = `13px ${FONT_UI}`;
-      ctx.fillText(s.tag, sx + 12, sy + 15);
+      ctx.fillText(s.tag, rect.x, rect.y + 31);
     }
 
     // Moon Tinker
@@ -381,20 +418,11 @@ export function drawGame(ctx, game) {
 
       const labelW = 140;
       const labelH = 38;
-      const slots = [
+      const chosen = placeLabelRect(placedLabels, [
         { x: w.x - labelW / 2, y: w.y + w.radius + 14 },
         { x: w.x - labelW / 2, y: w.y - w.radius - 46 },
         { x: w.x - labelW - 14, y: w.y - 14 },
-      ];
-      let chosen = slots[0];
-      for (const s of slots) {
-        const rect = { x: s.x, y: s.y, w: labelW, h: labelH };
-        if (!placedLabels.some((p) => overlaps(p, rect))) {
-          chosen = s;
-          placedLabels.push(rect);
-          break;
-        }
-      }
+      ], labelW, labelH);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = w.name === 'Hesper Moth' ? PALETTE.brass : PALETTE.text;
