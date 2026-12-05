@@ -1,8 +1,9 @@
 # TAILBORNE
 
-[![make.fun](https://img.shields.io/badge/make.fun-space--exploration--game-8ff3ff?style=flat-square)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/aiispowerful/tailborne-space-adventure/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/aiispowerful/tailborne-space-adventure/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7dffb0?style=flat-square)](./LICENSE)
-[![Repo](https://img.shields.io/badge/github-aiispowerful%2Ftailborne--space--adventure-ff7a59?style=flat-square)](https://github.com/aiispowerful/tailborne-space-adventure)
 
 **Your home is a dying comet. Five passes of the sun left. Find a world worth leaving it for.**
 
