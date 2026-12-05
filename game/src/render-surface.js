@@ -1,10 +1,23 @@
 // Side-view Landfall surface rendering: sky, hills, glass-orchard crystals, Pip, Burrowmoth, vent plume.
 
 import { PALETTE, FONT_UI } from './config.js';
+import { predictCometAt } from './comet.js';
+import { tetherRange } from './tether.js';
 import { drawPlanet, drawComet } from './render-space.js';
 import { terrainHeightAt } from './landfall.js';
 
-export function drawTerrain(ctx, surface, comet, system) {
+function windowDaysRemaining(comet, world, upgrades) {
+  const range = tetherRange(upgrades || {});
+  for (let d = 1; d <= 60; d++) {
+    const pos = predictCometAt(comet, d);
+    if (Math.hypot(pos.x - world.x, pos.y - world.y) > range) {
+      return Math.max(1, d - 1);
+    }
+  }
+  return 60;
+}
+
+export function drawTerrain(ctx, surface, comet, system, upgrades) {
   // Sky gradient
   const sky = ctx.createLinearGradient(0, 56, 0, 660);
   sky.addColorStop(0, '#0a1428');
@@ -28,9 +41,10 @@ export function drawTerrain(ctx, surface, comet, system) {
   }
   drawComet(ctx, { ...comet, x: 245, y: 118 }, { x: 40, y: 140 }, 0.45);
 
+  const daysLeft = windowDaysRemaining(comet, surface.world, upgrades);
   ctx.fillStyle = PALETTE.text;
   ctx.font = `15px ${FONT_UI}`;
-  ctx.fillText(`Mother Wend overhead · ${Math.max(1, 60 - Math.round(Math.abs(comet.angle) * 9))} days to window`, 215, 162);
+  ctx.fillText(`Mother Wend overhead · ${daysLeft} days to window`, 215, 162);
 
   // Far mountain ridge
   ctx.fillStyle = '#183f45';

@@ -235,7 +235,7 @@ export function drawGame(ctx, game) {
   drawBackdrop(ctx, game.system.stars);
 
   if (game.mode === 'landfall' && game.surface) {
-    drawTerrain(ctx, game.surface, game.comet, game.system);
+    drawTerrain(ctx, game.surface, game.comet, game.system, game.upgrades);
     for (const m of game.surface.markers) drawSiteMarker(ctx, m);
     drawVentPlume(ctx, game.surface);
     drawRover(ctx, game.surface.rover);

@@ -13,7 +13,7 @@ export const TOTAL_FINDS = 24;
 
 export const BURN_RATE_PER_SEC = 1.0;
 export const DOCK_REFILL_COMET_PCT_PER_2T = 1.0;
-export const BASE_TETHER_RANGE = 420;
+export const BASE_TETHER_RANGE = 340;
 export const SCORCH_RADIUS = 135;
 
 export const PALETTE = {

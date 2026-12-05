@@ -88,6 +88,8 @@ export function stageShot(name, game) {
     game.mode = 'landfall';
     game.day = 220;
     game.comet.mass = 68;
+    game.comet.angle = 1.5;
+    syncCometPosition(game.comet);
     game.skiff.ice = 27;
     game.activeWorld = oriel;
     const surface = createSurface(oriel, { name: 'Vale 2' });
